@@ -266,7 +266,7 @@ let token = sessionStorage.getItem('ptp_panel_token') || '';
 let menu = 'input';
 const F = {
   input:    { q: '', bulan: '', tahun: '', status: '', hal: 1, mode: 'ringkas' },
-  validasi: { q: '', bulan: '', tahun: '', status: 'belum', hal: 1, mode: 'ringkas' }
+  validasi: { q: '', bulan: '', tahun: '', status: '', hal: 1, mode: 'ringkas' }
 };
 let peta = new Map();    // nomor baris -> baris
 let sah = new Map();     // rumah|bulan|tahun -> jumlah yang sudah dicentang
@@ -480,7 +480,7 @@ function gambarSheet(m) {
 const barisDari = el => { const x = el.closest('[data-r]'); return x && peta.get(+x.dataset.r); };
 document.addEventListener('click', e => {
   const t = s => e.target.closest(s); let b;
-  if (b = t('[data-menu]')) { menu = b.dataset.menu; lepasBeku(); $('utama').dataset.m = ''; gambar(); scrollTo(0, 0); return; }
+  if (b = t('[data-menu]')) { menu = b.dataset.menu; if (menu === 'validasi') { F.validasi.status = ''; F.validasi.hal = 1; } lepasBeku(); $('utama').dataset.m = ''; gambar(); scrollTo(0, 0); return; }
   if (b = t('[data-status]')) { F.validasi.status = b.dataset.status; F.validasi.hal = 1; lepasBeku(); return gambar(); }
   if (t('[data-perbarui]')) { lepasBeku(); F[menu].hal = 1; return gambar(); }
   if (b = t('[data-mode]')) { F[menu].mode = b.dataset.mode; return gambar(); }
