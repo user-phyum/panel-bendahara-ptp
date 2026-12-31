@@ -24,7 +24,7 @@ header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify
 .brand img{width:60px}
 .kick{font-size:14px;font-weight:700;color:#c04f00}
 h1{font-size:clamp(20px,2.6vw,28px);font-weight:800;line-height:1.15;letter-spacing:-.01em}
-.status{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);font-weight:600}
+.status{min-width:170px;white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);font-weight:600}
 .info-atas{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
 .waktu{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;font-weight:600}
 .waktu>span{display:inline-flex;align-items:center;gap:6px}
@@ -50,7 +50,7 @@ nav .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-block:8px}
 nav button,nav a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid #dde1e5;background:#eef0f2;font-weight:700;font-size:15px;white-space:nowrap;color:inherit;text-decoration:none}
 nav button:hover,nav a:hover{background:#e3e7ea}
 nav button[aria-current=page]{background:var(--ok);border-color:var(--ok);color:#fff}
-.n{min-width:24px;padding:1px 7px;border-radius:99px;background:var(--acc);color:#fff;font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
+.n{min-width:42px;padding:1px 7px;border-radius:99px;background:var(--acc);color:#fff;font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
 .kanan{margin-left:auto;display:flex;gap:8px}
 main.wrap{padding-top:24px;padding-bottom:60px}
 h2{font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.1}
@@ -70,7 +70,7 @@ input,select{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(
 .btn.polos{background:#fff;border-color:var(--line);color:var(--ink)}.btn.polos:hover{background:#eef0f2}
 .btn.kecil{min-height:38px;padding:5px 11px;font-size:14px}
 button:disabled{opacity:.5;cursor:not-allowed}
-.info{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:0 0 10px}
+.info{min-height:46px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:0 0 10px}
 .kartu.info{margin:16px 0}
 .gulir{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
 table{border-collapse:collapse;width:100%;font-size:14.5px}
@@ -78,11 +78,16 @@ th{text-align:left;font-size:13px;color:var(--blue);padding:10px;border-bottom:2
 th small{display:block;color:var(--mute);font-weight:600}
 td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
 tr:last-child td{border-bottom:0}
-tr.simpan td{background:#fff8ef}
+tr.beres td{background:#f0faf5}
 td b{font-weight:700}
 td small{display:block;color:var(--mute);font-size:13px}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nw{white-space:nowrap}
+/* Lebar kolom dan tinggi baris tetap: isi berubah tanpa menggeser tabel */
+@media(min-width:901px){.tetap{table-layout:fixed;min-width:1300px}.tetap td{height:86px}.tetap th{white-space:normal}}
+.gulir{overflow-anchor:none}
+.kode{min-height:1.45em;overflow-wrap:anywhere}
+.catat{display:block;min-height:1.45em}
 .ringkas select,.ringkas input[type=text]{min-height:40px;padding:6px 10px;font-size:15px}
 .ringkas select{width:auto;min-width:118px}
 .nominal{display:flex;gap:6px;align-items:center}
@@ -154,9 +159,9 @@ td small{display:block;color:var(--mute);font-size:13px}
 progress{width:100%;height:16px;margin-top:16px;accent-color:var(--ok)}
 .hasil{margin-top:12px;max-height:220px;overflow:auto;font-size:14.5px}
 .hasil div{padding:6px 0;border-top:1px solid var(--line)}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;display:flex;gap:14px;align-items:center;background:var(--ink);color:#fff;border-radius:10px;padding:12px 16px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 28px)}
+#toast{position:fixed;left:50%;top:10px;pointer-events:none;transform:translateX(-50%);z-index:70;display:flex;gap:14px;align-items:center;background:var(--ink);color:#fff;border-radius:10px;padding:12px 16px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 28px)}
 #toast.gagal{background:#a12a26}
-#toast button{border:1.5px solid #fff;background:none;color:#fff;border-radius:6px;min-height:36px;padding:4px 12px;font-weight:700}
+#toast button{pointer-events:auto;border:1.5px solid #fff;background:none;color:#fff;border-radius:6px;min-height:36px;padding:4px 12px;font-weight:700}
 .putar{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:currentColor;border-radius:50%;animation:putar .8s linear infinite;display:inline-block}
 @keyframes putar{to{transform:rotate(360deg)}}
 @media(max-width:900px){
@@ -165,13 +170,15 @@ progress{width:100%;height:16px;margin-top:16px;accent-color:var(--ok)}
   .gulir.kartu-hp{border:0;background:none;overflow:visible}
   .ringkas tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
   .ringkas td{display:block;border:0;padding:0;text-align:left}
-  .ringkas tr.simpan td{background:none}.ringkas tr.simpan{background:#fff8ef}
+  .ringkas tr.beres td{background:none}.ringkas tr.beres{background:#f0faf5;border-color:#a9dcc4}
   .ringkas td::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:600;color:var(--mute);margin-bottom:3px}
   .ringkas td.lebar2{grid-column:1/-1}
   .ringkas select{width:100%}
+  .ringkas td[data-l^=Kuitansi]{min-height:84px}
 }
 @media(max-width:600px){
   .brand img{width:52px}.kick{font-size:12.5px}
+  .info>span:nth-child(2){width:100%;min-height:76px}
   nav{position:static}.kepala .btn{padding:8px 12px}
   nav button,nav a{flex:1 1 auto;padding:8px 10px;font-size:14px}.kanan{margin-left:0;flex:1 1 auto}
   .kerja>div{grid-template-columns:minmax(0,1fr);gap:4px}
@@ -232,6 +239,26 @@ const idDrive = u => { const m = /\/d\/([\w-]{10,})/.exec(u) || /[?&]id=([\w-]{1
 const aman = u => /^https:\/\//.test(u) ? u : '';
 // "Rp 100.000" -> 100000, teks lain dibiarkan
 const bacaNominal = s => { s = String(s).trim(); return /^(rp\.?)?\s*[\d.,\s]+$/i.test(s) && /\d/.test(s) ? Number(s.replace(/\D/g, '')) : s; };
+
+/* ===== PEMBARUAN TAMPILAN =====
+   Hanya bagian yang isinya berubah yang diganti. Elemen lain dibiarkan, sehingga posisi geser,
+   fokus, dan dropdown yang sedang terbuka tidak terganggu saat data disinkronkan. */
+function tambal(lama, baru) {
+  if (lama.nodeType !== baru.nodeType || lama.nodeName !== baru.nodeName) { lama.replaceWith(baru); return; }
+  if (lama.nodeType !== 1) { if (lama.nodeValue !== baru.nodeValue) lama.nodeValue = baru.nodeValue; return; }
+  for (const a of [...lama.attributes]) if (!baru.hasAttribute(a.name)) lama.removeAttribute(a.name);
+  for (const a of [...baru.attributes]) if (lama.getAttribute(a.name) !== a.value) lama.setAttribute(a.name, a.value);
+  tambalAnak(lama, baru);
+  if (lama === document.activeElement) return;            // sedang dipakai: jangan ditimpa
+  if (lama.nodeName === 'INPUT') { const v = baru.getAttribute('value') ?? ''; if (lama.value !== v) lama.value = v; }
+  if (lama.nodeName === 'SELECT') { const i = [...baru.options].findIndex(o => o.hasAttribute('selected')); if (lama.selectedIndex !== i) lama.selectedIndex = i; }
+}
+function tambalAnak(lama, baru) {
+  const a = [...lama.childNodes], b = [...baru.childNodes];
+  b.forEach((n, i) => a[i] ? tambal(a[i], n) : lama.appendChild(n));
+  a.slice(b.length).forEach(n => n.remove());
+}
+function pasang(el, html) { const t = document.createElement('template'); t.innerHTML = html; tambalAnak(el, document.importNode(t.content, true)); }
 
 /* ===== DATA ===== */
 let D = null;            // { cap, lebar, kepala:{input,validasi}, baris:[...] }
@@ -303,6 +330,7 @@ const tertunda = new Map();   // nilai yang belum selesai disimpan, agar tidak h
 function simpan(r, sheet, kol, baru, { urung = true } = {}) {
   const i = idx(sheet, kol), lama = r[i] ?? '', no = r[0], kode = vi(r, 'B');
   if (String(lama) === String(baru)) return Promise.resolve(true);
+  if (sheet === 'input' && kol === 'A') lepasBeku();   // Kode Trans ikut berubah
   const tanda = no + '|' + i;
   r[i] = baru; antre++; versi++; tertunda.set(tanda, baru);
   hitung(); gambar(); status('Menyimpan…', 'sibuk');
@@ -360,24 +388,41 @@ function terpilih(m) {
   return D.baris.filter(r => (m === 'input' || cocokStatus(r, f.status)) && (!f.bulan || vi(r, 'I') === f.bulan) && (!f.tahun || String(vi(r, 'K')) === f.tahun)
     && (!q || String(vi(r, 'H')).toLowerCase() === q || [vi(r, 'H'), vi(r, 'G'), vi(r, 'F'), vi(r, 'B'), vi(r, 'N'), vv(r, 'U')].join(' ').toLowerCase().includes(q))).reverse();
 }
+// Daftar yang sedang tampil dibekukan: baris yang baru disahkan tetap di tempatnya dan pembayaran
+// baru tidak menyelip, sampai filter diganti atau tombol "Perbarui daftar" ditekan.
+function daftarTampil(m) {
+  const f = F[m], kini = terpilih(m), kunci = [f.q, f.bulan, f.tahun, f.status].join('|');
+  if (f.beku && f.beku.kunci === kunci && f.beku.isi.every(([no, kode]) => { const r = peta.get(no); return r && vi(r, 'B') === kode; })) {
+    const ada = new Set(f.beku.isi.map(x => x[0])), cocok = new Set(kini.map(r => r[0]));
+    return { rows: f.beku.isi.map(x => peta.get(x[0])), baru: kini.filter(r => !ada.has(r[0])).length, selesai: f.beku.isi.filter(x => !cocok.has(x[0])).length };
+  }
+  f.beku = { kunci, isi: kini.map(r => [r[0], vi(r, 'B')]) };
+  return { rows: kini, baru: 0, selesai: 0 };
+}
+const lepasBeku = () => { F.input.beku = F.validasi.beku = null; };
 const chipV = v => v === 'LUNAS' ? '<span class="chip lunas">LUNAS</span>' : v === 'SUDAH ADA' ? '<span class="chip ada">SUDAH ADA</span>' : '<span class="chip belum">Belum sah</span>';
 const pilih = (kol, r, opsi) => `<select data-ubah="${kol}" aria-label="${kol === 'I' ? 'Pembayaran bulan' : 'Pembayaran tahun'}">${(opsi.includes(String(vi(r, kol))) ? opsi : [String(vi(r, kol)), ...opsi]).map(o => `<option ${o === String(vi(r, kol)) ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
 const tahunOpsi = () => { const y = new Date().getFullYear(); return [...new Set([...D.baris.map(r => String(vi(r, 'K'))).filter(Boolean), y, y + 1].map(String))].sort(); };
 const kJenis = r => `<span class="pil" role="group" aria-label="Jenis">${['Transfer', 'Direct'].map(j => `<button type="button" data-jenis="${j}" aria-pressed="${vv(r, 'O') === j}">${j}</button>`).join('')}</span>`;
-const kNominal = r => { const q = vv(r, 'Q'), l = vi(r, 'L'); return `<span class="nominal"><input type="text" inputmode="numeric" data-nominal aria-label="Nominal valid" value="${esc(typeof q === 'number' ? q.toLocaleString('id-ID') : q)}">${typeof l === 'number' && q !== l && vv(r, 'R') !== true ? `<button type="button" class="btn kecil" data-samakan title="Isi sesuai nominal di form">${l.toLocaleString('id-ID')}</button>` : ''}</span>${typeof q === 'number' && typeof l === 'number' && q !== l ? `<span class="beda">Form: ${esc(rp(l))}</span>` : ''}`; };
+const kNominal = r => {
+  const q = vv(r, 'Q'), l = vi(r, 'L'), angka = typeof l === 'number', cepat = angka && q !== l && vv(r, 'R') !== true;
+  return `<span class="nominal"><input type="text" inputmode="numeric" data-nominal aria-label="Nominal valid" value="${esc(typeof q === 'number' ? q.toLocaleString('id-ID') : q)}"><button type="button" class="btn kecil" data-samakan title="Isi sesuai nominal di form" ${cepat ? '' : 'style="visibility:hidden"'}>${angka ? l.toLocaleString('id-ID') : '0'}</button></span><span class="beda catat">${typeof q === 'number' && angka && q !== l ? 'Form: ' + esc(rp(l)) : ''}</span>`;
+};
 const kCek = (r, kol, label) => `<button type="button" class="cek" role="checkbox" aria-checked="${vv(r, kol) === true}" data-cek="${kol}" aria-label="${label}"><i>${IK.centang}</i></button>`;
 const kKuitansi = r => aman(vv(r, 'AC')) ? `<a class="btn kecil" href="${esc(vv(r, 'AC'))}" target="_blank" rel="noopener">Lihat PDF</a>` : siapCetak(r) ? `<button type="button" class="btn kecil utama" data-cetak ${bisaCetak(r) ? '' : 'disabled'}>${IK.cetak}Cetak</button>${String(vi(r, 'F')).trim() ? '' : '<small>Email kosong</small>'}` : '<span style="color:var(--mute)">–</span>';
 const kDetail = r => `<button type="button" class="btn kecil" data-detail>${IK.mata}Periksa</button>`;
 
 function barisRingkas(m, r) {
+  const beres = m === 'validasi' && F.validasi.status === 'belum' && vv(r, 'R') === true ? ' class="beres"' : '';
   const awal = `<td data-l="Waktu" class="nw">${esc(tampilWaktu(vi(r, 'A')))}<small>Baris ${r[0]}</small></td><td data-l="Rumah"><b>${esc(vi(r, 'H'))}</b><small>${esc(vi(r, 'G'))}</small></td>`;
   if (m === 'input') return `<tr data-r="${r[0]}">${awal}<td data-l="Bulan (I)">${pilih('I', r, BULAN)}</td><td data-l="Tahun (K)">${pilih('K', r, tahunOpsi())}</td><td data-l="Nominal form" class="num">${typeof vi(r, 'L') === 'number' ? esc(rp(vi(r, 'L'))) : esc(vi(r, 'L'))}</td><td data-l="Telepon">${esc(vi(r, 'N'))}</td><td data-l="Status">${chipV(vv(r, 'V'))}</td><td class="lebar2" data-l="Bukti & semua kolom">${kDetail(r)}</td></tr>`;
-  return `<tr data-r="${r[0]}">${awal}<td data-l="Periode" class="nw">${esc(vi(r, 'I'))} ${esc(vi(r, 'K'))}</td><td data-l="Bukti">${kDetail(r)}</td><td data-l="Jenis (O)" class="lebar2">${kJenis(r)}</td><td data-l="Nominal-Valid (Q)" class="lebar2">${kNominal(r)}</td><td data-l="Status (R)">${kCek(r, 'R', 'Status sah')}</td><td data-l="Stat-Kuitansi (V)">${chipV(vv(r, 'V'))}<small>${esc(vv(r, 'U'))}</small></td><td data-l="Kirim (AB)">${kCek(r, 'AB', 'Kirim kuitansi')}</td><td data-l="Kuitansi (AC)">${kKuitansi(r)}</td></tr>`;
+  return `<tr data-r="${r[0]}"${beres}>${awal}<td data-l="Periode" class="nw">${esc(vi(r, 'I'))} ${esc(vi(r, 'K'))}</td><td data-l="Bukti">${kDetail(r)}</td><td data-l="Jenis (O)" class="lebar2">${kJenis(r)}</td><td data-l="Nominal-Valid (Q)" class="lebar2">${kNominal(r)}</td><td data-l="Status (R)">${kCek(r, 'R', 'Status sah')}</td><td data-l="Stat-Kuitansi (V)" class="lebar2">${chipV(vv(r, 'V'))}<small class="kode">${esc(vv(r, 'U'))}</small></td><td data-l="Kirim (AB)">${kCek(r, 'AB', 'Kirim kuitansi')}</td><td data-l="Kuitansi (AC)">${kKuitansi(r)}</td></tr>`;
 }
 const KEPALA_RINGKAS = {
   input: ['Waktu', 'Rumah', 'Bulan <small>kolom I</small>', 'Tahun <small>kolom K</small>', 'Nominal form', 'Telepon', 'Stat-Kuitansi', 'Bukti & semua kolom'],
   validasi: ['Waktu', 'Rumah', 'Periode', 'Bukti', 'Jenis <small>kolom O</small>', 'Nominal-Valid <small>kolom Q</small>', 'Status <small>kolom R</small>', 'Stat-Kuitansi <small>kolom V</small>', 'Kirim <small>kolom AB</small>', 'Kuitansi <small>kolom AC</small>']
 };
+const LEBAR = { input: [150, 180, 150, 120, 130, 150, 150, 140], validasi: [140, 140, 125, 116, 160, 218, 66, 205, 72, 118] };
 const UTAMA = { input: ['I', 'K'], validasi: ['O', 'Q', 'R', 'V', 'AB', 'AC'] };
 
 // Kolom yang punya judul atau isi
@@ -419,36 +464,25 @@ function gambarSheet(m) {
     $('fb').onchange = e => { f.bulan = e.target.value; f.hal = 1; e.target.blur(); gambar(); };
     $('ft').onchange = e => { f.tahun = e.target.value; f.hal = 1; e.target.blur(); gambar(); };
   }
-  document.querySelectorAll('[data-status]').forEach(b => b.setAttribute('aria-pressed', b.dataset.status === f.status));
+  document.querySelectorAll('#utama [data-status]').forEach(b => b.setAttribute('aria-pressed', b.dataset.status === f.status));
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === f.mode));
-  const semua = terpilih(m), hal = Math.max(1, Math.ceil(semua.length / PER_HALAMAN));
+  const { rows: semua, baru, selesai } = daftarTampil(m), hal = Math.max(1, Math.ceil(semua.length / PER_HALAMAN));
   f.hal = Math.min(f.hal, hal);
   const rows = semua.slice((f.hal - 1) * PER_HALAMAN, f.hal * PER_HALAMAN);
-  const lama = document.querySelector('.semua'), posisi = lama ? [lama.scrollLeft, lama.scrollTop] : null;
-  const fokus = penandaFokus();
-  $('isi').innerHTML = !semua.length ? `<div class="kosong">${m === 'validasi' && f.status === 'belum' && !f.q && !f.bulan && !f.tahun ? 'Semua pembayaran sudah disahkan.' : 'Tidak ada data yang cocok dengan pencarian ini.'}</div>` :
-    `<div class="info"><span><b>${semua.length.toLocaleString('id-ID')}</b> pembayaran, terbaru di atas</span></div>` +
-    (f.mode === 'semua' ? tabelSemua(m, rows) : `<div class="gulir kartu-hp"><table class="ringkas"><thead><tr>${KEPALA_RINGKAS[m].map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => barisRingkas(m, r)).join('')}</tbody></table></div>`) +
-    (hal > 1 ? `<div class="hal"><button type="button" class="btn polos" data-hal="-1" ${f.hal < 2 ? 'disabled' : ''}>Sebelumnya</button><span>Halaman ${f.hal} dari ${hal}</span><button type="button" class="btn polos" data-hal="1" ${f.hal >= hal ? 'disabled' : ''}>Berikutnya</button></div>` : '');
-  const baru = document.querySelector('.semua');
-  if (baru && posisi) { baru.scrollLeft = posisi[0]; baru.scrollTop = posisi[1]; }
-  fokus();
-}
-// Fokus dan ketikan yang belum disimpan tetap ada setelah tabel digambar ulang
-function penandaFokus(akar = '#isi') {
-  const a = document.activeElement, tr = a && a.closest && a.closest(akar === '#isi' ? '#isi [data-r]' : akar);
-  if (!tr) return () => {};
-  const at = ['data-ubah', 'data-jenis', 'data-cek', 'data-kunci'].find(x => a.hasAttribute(x)), nom = a.hasAttribute('data-nominal');
-  const sel = (akar === '#isi' ? `#isi [data-r="${tr.dataset.r}"] ` : akar + ' ') + (nom ? '[data-nominal]' : at ? `[${at}="${a.getAttribute(at)}"]` : null), ketik = nom ? [a.value, a.defaultValue, a.selectionStart] : null;
-  return () => { if (!nom && !at) return; const b = document.querySelector(sel); if (!b) return; if (ketik && ketik[0] !== ketik[1]) b.value = ketik[0]; b.focus({ preventScroll: true }); if (ketik) b.setSelectionRange(ketik[2], ketik[2]); };
+  const ket = [baru ? `<b>${baru}</b> pembayaran baru` : '', selesai && m === 'validasi' ? `<b>${selesai}</b> sudah diproses` : ''].filter(Boolean).join(', ');
+  pasang($('isi'), !semua.length ? `<div class="kosong">${m === 'validasi' && f.status === 'belum' && !f.q && !f.bulan && !f.tahun ? 'Semua pembayaran sudah disahkan.' : 'Tidak ada data yang cocok dengan pencarian ini.'}</div>` :
+    `<div class="info"><span><b>${semua.length.toLocaleString('id-ID')}</b> pembayaran, terbaru di atas</span><span ${ket ? '' : 'style="visibility:hidden"'}>${ket} <button type="button" class="btn kecil" data-perbarui>Perbarui daftar</button></span></div>` +
+    (f.mode === 'semua' ? tabelSemua(m, rows) : `<div class="gulir kartu-hp"><table class="ringkas tetap"><colgroup>${LEBAR[m].map(w => `<col style="width:${w}px">`).join('')}</colgroup><thead><tr>${KEPALA_RINGKAS[m].map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => barisRingkas(m, r)).join('')}</tbody></table></div>`) +
+    (hal > 1 ? `<div class="hal"><button type="button" class="btn polos" data-hal="-1" ${f.hal < 2 ? 'disabled' : ''}>Sebelumnya</button><span>Halaman ${f.hal} dari ${hal}</span><button type="button" class="btn polos" data-hal="1" ${f.hal >= hal ? 'disabled' : ''}>Berikutnya</button></div>` : ''));
 }
 
 /* ===== KEJADIAN DI TABEL & DETAIL ===== */
 const barisDari = el => { const x = el.closest('[data-r]'); return x && peta.get(+x.dataset.r); };
 document.addEventListener('click', e => {
   const t = s => e.target.closest(s); let b;
-  if (b = t('[data-menu]')) { menu = b.dataset.menu; $('utama').dataset.m = ''; gambar(); scrollTo(0, 0); return; }
-  if (b = t('[data-status]')) { F.validasi.status = b.dataset.status; F.validasi.hal = 1; return gambar(); }
+  if (b = t('[data-menu]')) { menu = b.dataset.menu; lepasBeku(); $('utama').dataset.m = ''; gambar(); scrollTo(0, 0); return; }
+  if (b = t('[data-status]')) { F.validasi.status = b.dataset.status; F.validasi.hal = 1; lepasBeku(); return gambar(); }
+  if (t('[data-perbarui]')) { lepasBeku(); F[menu].hal = 1; return gambar(); }
   if (b = t('[data-mode]')) { F[menu].mode = b.dataset.mode; return gambar(); }
   if (b = t('[data-hal]')) { F[menu].hal += +b.dataset.hal; gambar(); $('isi').scrollIntoView(); return; }
   const r = barisDari(e.target); if (!r) return;
@@ -535,7 +569,7 @@ function bukaGembok(r, sheet, kol) {
 let detail = null;
 function bukaDetail(r) {
   const sheet = menu === 'input' ? 'input' : 'validasi';
-  detail = { no: r[0], sheet, berkas: 'bukti', daftar: (menu === 'cetak' ? D.baris.filter(siapCetak).reverse() : terpilih(menu)).map(x => x[0]) };
+  detail = { no: r[0], sheet, berkas: 'bukti', daftar: (menu === 'cetak' ? D.baris.filter(siapCetak).reverse() : daftarTampil(menu).rows).map(x => x[0]) };
   detail.el = jendela(`<div class="kepala"><div><h2 id="dJudul"></h2><small id="dSub"></small></div><span style="display:flex;gap:8px"><button type="button" class="btn polos" id="dPrev" aria-label="Pembayaran sebelumnya">‹</button><button type="button" class="btn polos" id="dNext" aria-label="Pembayaran berikutnya">›</button><button type="button" class="btn utama" data-tutup data-fokus>Tutup</button></span></div>
     <div class="dua"><div class="lihat"><div class="bar"><span class="seg"><button type="button" data-berkas="bukti">Bukti bayar</button><button type="button" data-berkas="kuitansi">Kuitansi</button></span><a class="btn kecil" id="dBuka" target="_blank" rel="noopener">Buka di tab baru</a></div><div id="dFrame" style="flex:1;display:flex;min-height:0"></div></div><div class="rinci" id="dRinci"></div></div>`, { lebar: true, tutup: () => { detail = null; } });
   const geser = n => { if (document.activeElement) document.activeElement.blur(); const i = detail.daftar.indexOf(detail.no) + n; if (detail.daftar[i] === undefined || !peta.get(detail.daftar[i])) return; detail.no = detail.daftar[i]; detail.berkas = 'bukti'; detail.url = null; isiDetail(); $('dRinci').scrollTop = 0; };
@@ -557,29 +591,27 @@ function isiDetail() {
     detail.url = kunci; const id = idDrive(url);
     $('dFrame').innerHTML = id ? `<iframe src="https://drive.google.com/file/d/${encodeURIComponent(id)}/preview" title="Pratinjau berkas" allow="autoplay"></iframe>` : `<div class="tak">${detail.berkas === 'bukti' ? 'Tidak ada bukti bayar' : 'Kuitansi belum dicetak'}</div>`;
   }
-  const w = $('dRinci'), y = w.scrollTop, fokus = penandaFokus('#dRinci');
+  const w = $('dRinci');
   w.dataset.r = r[0];
-  w.innerHTML = `<div class="kerja">
+  pasang(w, `<div class="kerja">
       <div><span>Bulan & tahun</span><span style="display:flex;gap:8px;flex-wrap:wrap">${pilih('I', r, BULAN)}${pilih('K', r, tahunOpsi())}</span></div>
       <div><span>Nominal di form</span><b>${typeof vi(r, 'L') === 'number' ? esc(rp(vi(r, 'L'))) : esc(vi(r, 'L'))}</b></div>
       <div><span>Jenis</span><span>${kJenis(r)}</span></div>
       <div><span>Nominal-Valid</span><span>${kNominal(r)}</span></div>
-      <div><span>Status sah</span><span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${kCek(r, 'R', 'Status sah')}${chipV(vv(r, 'V'))}<small>${esc(vv(r, 'U'))}</small></span></div>
+      <div><span>Status sah</span><span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${kCek(r, 'R', 'Status sah')}${chipV(vv(r, 'V'))}<small class="kode" style="flex:1 1 100%">${esc(vv(r, 'U'))}</small></span></div>
       <div><span>Kirim kuitansi</span><span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${kCek(r, 'AB', 'Kirim kuitansi')}${kKuitansi(r)}</span></div>
     </div>
     <h3>Semua kolom di ${s === 'input' ? '1. Input' : '2. Validasi'}</h3>
-    ${daftarKolom(s).map(k => { const v = nilai(r, s, k.h), kunci = TERKUNCI[s].includes(k.h); return `<div class="kol"><i>${k.h}</i><span>${esc(k.nama || '(tanpa judul)')}</span><b>${k.h === 'V' && s === 'validasi' && v ? chipV(v) : esc(k.h === 'A' ? tampilWaktu(v) : teksSel(v, k.h)) || '–'}</b>${kunci ? '<em>otomatis</em>' : `<button type="button" data-kunci="${k.h}" data-sheet="${s}" aria-label="Buka gembok ${esc(k.nama || k.h)}">${IK.gembok}</button>`}</div>`; }).join('')}`;
-  w.scrollTop = y;
-  fokus();
+    ${daftarKolom(s).map(k => { const v = nilai(r, s, k.h), kunci = TERKUNCI[s].includes(k.h); return `<div class="kol"><i>${k.h}</i><span>${esc(k.nama || '(tanpa judul)')}</span><b>${k.h === 'V' && s === 'validasi' && v ? chipV(v) : esc(k.h === 'A' ? tampilWaktu(v) : teksSel(v, k.h)) || '–'}</b>${kunci ? '<em>otomatis</em>' : `<button type="button" data-kunci="${k.h}" data-sheet="${s}" aria-label="Buka gembok ${esc(k.nama || k.h)}">${IK.gembok}</button>`}</div>`; }).join('')}`);
 }
 
 /* ===== CETAK ===== */
 function gambarCetak() {
-  $('utama').dataset.m = 'cetak';
+  if ($('utama').dataset.m !== 'cetak') { $('utama').innerHTML = ''; $('utama').dataset.m = 'cetak'; }
   const rows = D.baris.filter(siapCetak), bisa = rows.filter(bisaCetak);
-  $('utama').innerHTML = `<h2>Cetak kuitansi</h2><p class="sub">Berisi pembayaran yang kolom KIRIM-nya dicentang dan kuitansinya belum ada. Setiap kuitansi dibuat menjadi PDF di Google Drive, lalu dikirim ke email warga.</p>
+  pasang($('utama'), `<h2>Cetak kuitansi</h2><p class="sub">Berisi pembayaran yang kolom KIRIM-nya dicentang dan kuitansinya belum ada. Setiap kuitansi dibuat menjadi PDF di Google Drive, lalu dikirim ke email warga.</p>
     <div class="kartu info"><span><b>${bisa.length}</b> siap dicetak${rows.length > bisa.length ? `, <b>${rows.length - bisa.length}</b> belum lengkap` : ''}</span><button type="button" class="btn utama" id="cetakSemua" ${bisa.length ? '' : 'disabled'}>${IK.cetak}Cetak ${bisa.length} kuitansi</button></div>
-    ${rows.length ? `<div class="gulir kartu-hp"><table class="ringkas"><thead><tr><th>Waktu</th><th>Rumah</th><th>Periode</th><th>Nominal</th><th>Stat-Kuitansi</th><th>Email</th><th>Kuitansi</th><th>Bukti</th></tr></thead><tbody>${rows.map(r => `<tr data-r="${r[0]}"><td data-l="Waktu" class="nw">${esc(tampilWaktu(vi(r, 'A')))}</td><td data-l="Rumah"><b>${esc(vi(r, 'H'))}</b><small>${esc(vi(r, 'G'))}</small></td><td data-l="Periode">${esc(vi(r, 'I'))} ${esc(vi(r, 'K'))}</td><td data-l="Nominal" class="num">${adaNominal(r) ? esc(rp(vv(r, 'Q'))) : esc(vv(r, 'Q'))}</td><td data-l="Stat-Kuitansi">${chipV(vv(r, 'V'))}<small>${esc(vv(r, 'U'))}</small></td><td data-l="Email" class="lebar2">${esc(vi(r, 'F')) || '<span class="beda">Kosong, tidak bisa dicetak</span>'}</td><td data-l="Kuitansi">${kKuitansi(r)}</td><td data-l="Bukti">${kDetail(r)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="kosong">Belum ada kuitansi yang perlu dicetak. Centang kolom Kirim di menu 2. Validasi.</div>'}`;
+    ${rows.length ? `<div class="gulir kartu-hp"><table class="ringkas"><thead><tr><th>Waktu</th><th>Rumah</th><th>Periode</th><th>Nominal</th><th>Stat-Kuitansi</th><th>Email</th><th>Kuitansi</th><th>Bukti</th></tr></thead><tbody>${rows.map(r => `<tr data-r="${r[0]}"><td data-l="Waktu" class="nw">${esc(tampilWaktu(vi(r, 'A')))}</td><td data-l="Rumah"><b>${esc(vi(r, 'H'))}</b><small>${esc(vi(r, 'G'))}</small></td><td data-l="Periode">${esc(vi(r, 'I'))} ${esc(vi(r, 'K'))}</td><td data-l="Nominal" class="num">${adaNominal(r) ? esc(rp(vv(r, 'Q'))) : esc(vv(r, 'Q'))}</td><td data-l="Stat-Kuitansi">${chipV(vv(r, 'V'))}<small>${esc(vv(r, 'U'))}</small></td><td data-l="Email" class="lebar2">${esc(vi(r, 'F')) || '<span class="beda">Kosong, tidak bisa dicetak</span>'}</td><td data-l="Kuitansi">${kKuitansi(r)}</td><td data-l="Bukti">${kDetail(r)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="kosong">Belum ada kuitansi yang perlu dicetak. Centang kolom Kirim di menu 2. Validasi.</div>'}`);
   $('cetakSemua').onclick = () => mulaiCetak(D.baris.filter(bisaCetak));
 }
 async function mulaiCetak(rows) {
@@ -636,7 +668,7 @@ function keluar(pesan) {
 }
 function mulai() { $('nav').hidden = false; $('utama').dataset.m = ''; muat(); }
 $('keluar').onclick = () => keluar();
-$('muatUlang').onclick = () => muat();
+$('muatUlang').onclick = () => { lepasBeku(); muat(); };
 $('gantiPw').onclick = () => {
   const el = jendela(`<form><h2>Ganti password</h2><label for="p1">Password lama</label><input type="password" id="p1" autocomplete="current-password" required data-fokus><label for="p2">Password baru (minimal 8 karakter)</label><input type="password" id="p2" autocomplete="new-password" minlength="8" required><p class="pesan" id="p3" role="alert" hidden></p><div class="aksi"><button type="button" class="btn polos" data-tutup>Batal</button><button class="btn utama">Simpan password</button></div></form>`);
   el.querySelector('form').onsubmit = async e => {
